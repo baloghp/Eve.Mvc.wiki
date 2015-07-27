@@ -8,6 +8,4 @@ Plugin system that does not require separate static file deployment
 Utilities for using EmbeddedFileSystem to serve static content and html as ActionResult
 A View Engine that uses static embedded html as markup and a separate c# view class for markup (DOM) manipulation.
 
-* Motivation for a Eve.Mvc
-* Basic concepts
-* Getting Started
+See rest of the Wiki for details.
