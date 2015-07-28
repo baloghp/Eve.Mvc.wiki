@@ -15,4 +15,4 @@ See rest of the Wiki for details.
 Eve.Mvc heavily relies on the [HtmlAgilityPack](https://htmlagilitypack.codeplex.com/) libraries. Special thanks to the team supporting and maintaining this library.
 
 
-In all the samples I'm using the 
+In all the samples I'm using the landing page from [Startbootstrap](http://startbootstrap.com). Special thanks to [Startbootstrap](http://startbootstrap.com) for providing [this excellent page](http://startbootstrap.com/template-overviews/landing-page/).
