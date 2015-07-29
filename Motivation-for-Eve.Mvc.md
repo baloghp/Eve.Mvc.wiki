@@ -14,9 +14,9 @@ Razor views should also be part of the bundle. In order to do that the a new Vir
 
 ### Full separation + Full application control
 
-The plugins should fit into the application seamlessly. Best way to do that is just to insert the new dll into the bin directory and restart the app, and the new feature is suddenly available for you. MEF provides the perfect discovery capabilities for such feature. Since MEF unchecked can load anything into the appdomain, thus it is appropriate for the application to give control over the content of the MEF container used.
+The plugins should fit into the application seamlessly. Best way to do that is just to insert the new dll into the bin directory and restart the app, and the new feature is suddenly available for you. [MEF](https://msdn.microsoft.com/en-us/library/dd460648(v=vs.110).aspx) provides the perfect discovery capabilities for such feature. Since MEF unchecked can load anything into the appdomain, it is appropriate for the application to have control over the MEF container used by the plugin system and view engine.
 
-However doing such a drag and drop code insertion may be OK in a development environment, or during POC implementations, in real applications have to have a way to interrupt plugins being loaded into memory. Thus the IAppBuilder extension that introduces the plugin system must have check, modify and cancel options, on loading any plugin.
+However doing such a drag and drop code insertion may be OK in a development environment, or during POC implementations, in real applications one has to have a way to interrupt and check plugins being loaded into memory. Thus the IAppBuilder extension that introduces the plugin system must have check, modify and cancel options, on loading any plugin.
 
 ### Rendering HTML simply
 
@@ -32,13 +32,13 @@ The Embedded View Engine works very much the way described there.
 
 ### Designer's output should stay as-is (as much as possible)
 
-One advantage of the Embedded View Engine approach is that the output I'm getting from designers are only extended with special html tags, nothing is removed, only sliced up to partial  views, however these slices (header, footer, content, nav etc...) are the same slices the designers use and reuse when creating the interfaces. It actually makes work much simpler and discussion on design elements easier.
+One advantage of the Embedded View Engine approach is that the output I'm getting from designers are only extended with special html tags, nothing is removed, only sliced up to partial  views occasionally, however these slices (header, footer, content, nav etc...) are the same slices the designers use and reuse when creating the interfaces. It actually makes work much simpler and discussion on design elements easier.
 
 ### Access HTML as HTML
 
 In the view code html is available as HTML. No extra abstraction is needed. 
 
-In really large legacy apps I often faced situations where to fix an html related bug, the only workable approach was to render the view into a string, then scrape and modify the html before sending it to the browser. This is a very hacky approach. I became convinced that the less abstraction is between you and the actual medium you're working on is better, especially in such a rapid changing field as web development.
+In really large legacy apps I often faced situations where to fix an html related bug (e.g.: adapt to new browser behaviour), the only workable approach was to render the view into a string, then scrape and modify the html before sending it to the browser. This is a very hacky approach. I became convinced that the less abstraction is between you and the actual medium you're working on is better, especially in such a rapid changing field as web development.
 
 ### Opt-in view processing
 
