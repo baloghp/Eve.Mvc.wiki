@@ -1,4 +1,4 @@
-# Motivaiton for Eve.Mvc
+# Motivation for Eve.Mvc
 
 ### Extending an existing MVC app
 
