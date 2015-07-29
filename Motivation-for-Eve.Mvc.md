@@ -49,3 +49,4 @@ Thus even in the core library features like data-binding and localization are ex
 ### Allow extendibility by an easy pattern
 
 In addition to extend the view processing capabilities should be easy and follow a pattern. [Extension Methods](https://msdn.microsoft.com/en-gb/library/bb383977.aspx) and [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface#C.23) are perfect choices for this.
+
