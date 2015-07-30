@@ -38,15 +38,14 @@ One advantage of the Embedded View Engine approach is that the output I'm gettin
 
 In the view code html is available as HTML. No extra abstraction is needed. 
 
-In really large legacy apps I often faced situations where to fix an html related bug (e.g.: adapt to new browser behaviour), the only workable approach was to render the view into a string, then scrape and modify the html before sending it to the browser. This is a very hacky approach. I became convinced that the less abstraction is between you and the actual medium you're working on is better, especially in such a rapid changing field as web development.
+In really large legacy apps I often faced situations where to fix an html related bug (e.g.: adapt to new browser behavior), the only workable approach was to render the view into a string, then scrape and modify the html before sending it to the browser. This is a very hacky approach. I became convinced that the less abstraction is between you and the actual medium you're working on is better, especially in such a rapid changing field as web development.
 
 ### Opt-in view processing
 
-One of the things I wanted to avoid is to write an all-knowing view engine, that would spend time on analysing and modifying the view for numerous different occasions, such as data-binding, localization, view bag etc..., you can add any other favourite feature here. The view engine is responsible only to assemble an html stream. anything else should be an optional processing on this html.
+One of the things I wanted to avoid is to write an all-knowing view engine, that would spend time on analysing and modifying the view for numerous different occasions, such as data-binding, localization, view bag etc..., you can add any other favorite feature here. The view engine is responsible only to assemble an html stream. anything else should be an optional processing on this html.
 
 Thus even in the core library features like data-binding and localization are extensions. The actual page view has to explicitly opt-in if they want to use them. Thus you're not getting data-binding logic run if your partial view has no need for it. Similarly, if you do not need localization, the view will not parse the html stream looking for possible localization mark-up.
 
-### Allow extendibility by an easy pattern
+### Allow extensibility by an easy pattern
 
 In addition to extend the view processing capabilities should be easy and follow a pattern. [Extension Methods](https://msdn.microsoft.com/en-gb/library/bb383977.aspx) and [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface#C.23) are perfect choices for this.
-
